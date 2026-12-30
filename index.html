@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Una pequeña eternidad</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/music.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <main id="app" class="app-shell">
+    <!-- BIENVENIDA: Nieve + corazones ligeros + copo interactivo -->
+    <section
+      id="welcome-screen"
+      class="screen welcome-screen is-active"
+      aria-labelledby="welcome-title"
+    >
+      <canvas
+        id="welcome-particles"
+        class="welcome-particles"
+        aria-hidden="true"
+      ></canvas>
+
+      <div class="welcome-card">
+        <div class="illustration-frame anim-float" aria-hidden="true">
+          <svg viewBox="0 0 220 150" class="welcome-svg" role="img" aria-label="Sobre con sello y destellos">
+            <ellipse cx="110" cy="133" rx="66" ry="8" class="svg-shadow" />
+            <path
+              d="M42 58 L110 103 L178 58 L178 119 Q178 125 172 125 L48 125 Q42 125 42 119 Z"
+              class="svg-envelope"
+            />
+            <path
+              d="M42 58 L110 103 L178 58 L110 29 Z"
+              class="svg-flap"
+            />
+            <circle cx="110" cy="96" r="11" class="svg-seal" />
+            <path
+              d="M56 42 C56 33 68 33 68 42 C68 33 80 33 80 42 C80 53 68 61 68 61 C68 61 56 53 56 42 Z"
+              class="svg-sparkle anim-pulse"
+            />
+            <circle cx="165" cy="36" r="4" class="svg-dot" />
+            <circle cx="38" cy="84" r="3" class="svg-dot" />
+          </svg>
+        </div>
+
+        <p class="eyebrow">Una pequeña eternidad</p>
+        <h1 id="welcome-title" class="welcome-title">Esto es un poquito de mí para ti</h1>
+        <p id="welcome-message" class="welcome-message">
+          Entre dibujos, juegos y algunas tonterías, preparé algo especial.
+        </p>
+
+        <button
+          id="start-btn"
+          type="button"
+          class="snowflake-start-btn anim-float"
+          aria-controls="experience-shell"
+          aria-label="Toca el copo de nieve para comenzar"
+        >
+          <span class="snowflake-glyph" aria-hidden="true">❄</span>
+          <span class="snowflake-label">Toca para entrar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTENEDOR PRINCIPAL: Barra de rectángulos + secciones -->
+    <section
+      id="experience-shell"
+      class="screen experience-shell"
+      aria-label="Contenido principal"
+      hidden
+    >
+      <header class="stage-header">
+        <div class="mini-nav" role="tablist" aria-label="Progreso de secciones">
+          <button type="button" class="mini-rect is-active" data-section="gallery" aria-label="Sección 1" aria-current="page"></button>
+          <button type="button" class="mini-rect" data-section="games" aria-label="Sección 2"></button>
+          <button type="button" class="mini-rect" data-section="music" aria-label="Sección 3"></button>
+          <button type="button" class="mini-rect" data-section="messages" aria-label="Sección 4"></button>
+          <button type="button" class="mini-rect" data-section="letter" aria-label="Sección 5"></button>
+        </div>
+
+        <button id="back-welcome-btn" type="button" class="btn-ghost">
+          Entrada
+        </button>
+      </header>
+
+      <div class="sections-container">
+               <article id="section-gallery" class="section-panel is-active" data-section-panel="gallery">
+          <div class="gallery-header">
+            <h2>Galería de caricaturas</h2>
+            <p>Toca una card para abrir su nota secreta.</p>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid">
+            <!-- 01 -->
+            <article class="gallery-card" data-card="01">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/01.jpeg" alt="Caricatura 01: gamer con audífonos" loading="lazy" />
+                  <span class="card-badge">01 · MVP</span>
+                </div>
+                <div class="card-head">
+                  <strong>Adicta a los juegos</strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>
+                  Amas jugar videojuegos para que nadie te venza y llevarte el MVP de cualquier partida,
+                  como si el lobby entero existiera solo para ti.
+                </p>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="gallery-card" data-card="02">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/02.jpeg" alt="Caricatura 02: durmiendo entre cobijas" loading="lazy" />
+                  <span class="card-badge">02 · Sueños</span>
+                </div>
+                <div class="card-head">
+                  <strong>Modo siesta infinita</strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>
+                  Amas dormir para disfrutar y explorar tus sueños y secretos más profundos
+                  (sí, el lore completo, jajaja, chiste).
+                </p>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="gallery-card" data-card="03">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/03.jpeg" alt="Caricatura 03: dibujando en su libreta" loading="lazy" />
+                  <span class="card-badge">03 · Arte</span>
+                </div>
+                <div class="card-head">
+                  <strong>Dibujar y creatividad</strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>
+                  Dibujar y crear es tu forma de dejar salir tu lado más auténtico,
+                  convertir ideas sueltas en magia y darle color a lo que sientes.
+                </p>
+              </div>
+            </article>
+
+            <!-- 04 -->
+            <article class="gallery-card" data-card="04">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/04.jpeg" alt="Caricatura 04: con helado de vainilla" loading="lazy" />
+                  <span class="card-badge">04 · Vainilla</span>
+                </div>
+                <div class="card-head">
+                  <strong>Helado de vainilla</strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>
+                  Amas el helado —sobre todo el de vainilla—: paladar de niña consentida
+                  que no negocia los clásicos.
+                </p>
+              </div>
+            </article>
+
+            <!-- 05 -->
+            <article class="gallery-card" data-card="05">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/05.jpeg" alt="Caricatura 05: con traje elegante evitando limpiar" loading="lazy" />
+                  <span class="card-badge">05 · Realeza</span>
+                </div>
+                <div class="card-head">
+                  <strong>Alérgica a limpiar</strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>
+                  Alérgica a la limpieza porque eso implica tocar algo sucio —y obvio las princesas
+                  no deben hacerlo, menos tú— más terror a los dragones llamados gérmenes.
+                </p>
+              </div>
+            </article>
+
+            <!-- 06 -->
+            <article class="gallery-card" data-card="06">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/06.jpeg" alt="Caricatura 06: huyendo del flash de la cámara" loading="lazy" />
+                  <span class="card-badge">06 · Anti-flash</span>
+                </div>
+                <div class="card-head">
+                  <strong>Odia las fotos</strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>
+                  Odias tomarte fotos, eres muy linda y lo sabes. Cada imagen fue robada e inspirada
+                  en las pocas que me diste: en serio eres muy guapa, aunque odies las fotos, linda.
+                </p>
+              </div>
+            </article>
+
+
+                        <!-- 07 -->
+            <article class="gallery-card" data-card="07">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/07.jpeg" alt="Caricatura 07" loading="lazy" />
+                  <span class="card-badge">07 · adicta al terror</span>
+                </div>
+                <div class="card-head">
+                  <strong>el terror </strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>la mas miedosa pero la mas valiente aunque los nervios la traicionen,
+                   jamas deja de seguir riendo</p>
+              </div>
+            </article>
+
+            <!-- 08 -->
+            <article class="gallery-card" data-card="08">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/08.jpeg" alt="Caricatura 08" loading="lazy" />
+                  <span class="card-badge">08 · falso chef?</span>
+                </div>
+                <div class="card-head">
+                  <strong>una maestra de la cocina  probadora. </strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>Una artista con la comida no solo la prepara
+                  sino que la come con toda la pasión que le cabe en el corazón.
+                </p>
+              </div>
+            </article>
+
+            <!-- 09 -->
+            <article class="gallery-card" data-card="09">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/09.jpeg" alt="Caricatura 09" loading="lazy" />
+                  <span class="card-badge">09 · consentida</span>
+                </div>
+                <div class="card-head">
+                  <strong>princesa consentida</strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>Que le hagan y no le hagan unicamente quiere ser:
+                   amada, feliz y tranquila</p>
+              </div>
+            </article>
+
+            <!-- 10 -->
+            <article class="gallery-card" data-card="10">
+              <button type="button" class="card-trigger" aria-expanded="false">
+                <div class="card-media">
+                  <img src="assets/illustrations/10.jpeg" alt="Caricatura 10" loading="lazy" />
+                  <span class="card-badge">10 · valiente</span>
+                </div>
+                <div class="card-head">
+                  <strong>sincera y sin miedo al momento de hablar</strong>
+                  <span class="card-toggle" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="card-secret" hidden>
+                <p>Tiene la valentía para decir lo que siente
+                   y pelea por lo correcto.</p>
+              </div>
+            </article>
+
+            <!-- 11 central, sin texto ni botón -->
+            <article class="gallery-center" data-card="11">
+              <img src="assets/illustrations/11.jpeg" alt="Imagen central" loading="lazy" />
+            </article>
+
+
+
+          </div>
+        </article>
+
+
+
+<article id="section-games" class="section-panel" data-section-panel="games" hidden>
+  <div class="games-head">
+    <div>
+      <h2>Minijuegos</h2>
+      <p>Para jugar y perder </p>
+    </div>
+    <div class="games-switcher" role="tablist" aria-label="Elegir minijuego">
+      <button type="button" class="game-tab is-active" data-game="hook" role="tab" aria-selected="true">Gancho de Franco</button>
+      <button type="button" class="game-tab" data-game="find" role="tab" aria-selected="false">Encuentra los corazones</button>
+      <button type="button" class="game-tab" data-game="memory" role="tab" aria-selected="false">Memoria</button>
+      <button type="button" class="game-tab" data-game="paint" role="tab" aria-selected="false">Pintar</button>
+      <button type="button" class="game-tab" data-game="fireflies" role="tab" aria-selected="false">Luciérnagas</button>
+    </div>
+  </div>
+  <div id="games-mount" class="games-mount" aria-live="polite"></div>
+</article>
+       
+       <article id="section-music" class="section-panel" data-section-panel="music" hidden>
+  <div class="music-experience">
+
+    <header class="music-heading">
+      <span class="music-eyebrow">✧ A LITTLE SONG FOR YOU ✧</span>
+      <h2>Un pequeño universo musical</h2>
+      <p>Seis canciones, seis expresiones.</p>
+    </header>
+
+    <div class="music-card" id="music-card">
+
+      <div class="music-ambience" id="music-ambience"></div>
+
+      <span class="music-top-label">♡ OUR LITTLE PLAYLIST ♡</span>
+
+      <div class="music-artwork">
+        <div class="music-orbit orbit-one"></div>
+        <div class="music-orbit orbit-two"></div>
+
+        <div class="music-disc" id="music-disc">
+          <span id="music-disc-symbol">♫</span>
+        </div>
+
+        <span class="music-star star-one">✦</span>
+        <span class="music-star star-two">✧</span>
+        <span class="music-star star-three">✦</span>
+      </div>
+
+      <div class="music-info">
+        <span class="music-small-label">NOW PLAYING</span>
+        <h3 id="music-title">You</h3>
+        <p id="music-artist">NCT DREAM</p>
+      </div>
+
+      <div class="music-controls">
+        <div class="music-progress-wrap">
+          <input
+            id="music-progress"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Progreso de la canción"
+          />
+          <div class="music-time">
+            <span id="music-current">0:00</span>
+            <span id="music-duration">0:00</span>
+          </div>
+        </div>
+
+        <div class="music-main-controls">
+          <button id="music-shuffle" type="button"
+            aria-label="Reproducción aleatoria">⤨</button>
+
+          <button id="music-prev" type="button"
+            aria-label="Canción anterior">⏮</button>
+
+          <button id="music-toggle-btn" type="button"
+            class="music-play-button" aria-label="Reproducir">
+            <span id="music-button-icon">▶</span>
+          </button>
+
+          <button id="music-next" type="button"
+            aria-label="Siguiente canción">⏭</button>
+
+          <button id="music-repeat" type="button"
+            aria-label="Repetir canción">↻</button>
+        </div>
+
+        <div class="music-volume-row">
+          <span>♫</span>
+          <label for="music-volume">Volumen</label>
+          <input id="music-volume" type="range"
+            min="0" max="1" step="0.01" value="0.7"/>
+        </div>
+      </div>
+
+      <p class="music-dedication" id="music-dedication">
+        Algunas canciones tienen nombre propio. ♡
+      </p>
+
+      <p id="music-notice" class="music-notice"
+        role="status" aria-live="polite" hidden></p>
+
+      <audio id="bg-audio" preload="metadata"></audio>
+    </div>
+
+    <section class="playlist-section">
+      <div class="playlist-heading">
+        <div>
+          <span class="music-eyebrow">THE SOUNDTRACK</span>
+          <h3>Nuestra colección</h3>
+        </div>
+        <span class="playlist-count">06 TRACKS</span>
+      </div>
+
+      <div id="music-playlist" class="music-playlist"></div>
+    </section>
+
+    <p class="music-footer">
+       ♡
+    </p>
+
+  </div>
+</article>
+
+        <article id="section-messages" class="section-panel" data-section-panel="messages" hidden>
+          <h2>Mensajes para ti</h2>
+          <p>Un pequeño mensaje para acompañarte.</p>
+
+          <div class="messages-card">
+            <div class="message-window-bar">
+              <span class="message-window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="message-window-title">un mensaje para ti</span>
+              <span class="message-window-sparkle" aria-hidden="true">✦</span>
+            </div>
+
+            <div class="messages-content">
+              <div class="messages-top">
+                <span id="message-category" class="message-badge"></span>
+                <span id="message-counter" class="message-counter"></span>
+              </div>
+
+              <blockquote id="message-output" class="message-quote" aria-live="polite"></blockquote>
+
+              <div class="messages-actions">
+                <button id="next-message-btn" type="button" class="btn-primary">Otra ventana</button>
+                <button id="copy-message-btn" type="button" class="btn-ghost">Copiar frase</button>
+              </div>
+
+              <p id="message-copy-status" class="message-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </article>
+
+        <article id="section-letter" class="section-panel" data-section-panel="letter" hidden>
+          <h2>La carta final</h2>
+          <p>Toca el sello de lacre para abrir el sobre y descubrir la carta.</p>
+          <div class="letter-stage">
+            <div id="envelope-wrap" class="envelope-wrap">
+              <div class="envelope-back" aria-hidden="true"></div>
+              <div class="envelope-flap" aria-hidden="true"></div>
+              <div class="envelope-front" aria-hidden="true"></div>
+              <button
+                id="wax-seal-btn"
+                type="button"
+                class="wax-seal-btn"
+                aria-expanded="false"
+                aria-controls="letter-paper"
+              >
+                <span aria-hidden="true">❦</span>
+                <span class="sr-only">Abrir carta</span>
+              </button>
+            </div>
+            <div id="letter-paper" class="letter-paper" hidden>
+              <span class="letter-corner corner-tl" aria-hidden="true">✿</span>
+              <span class="letter-corner corner-tr" aria-hidden="true">✿</span>
+              <span class="letter-corner corner-bl" aria-hidden="true">❀</span>
+              <span class="letter-corner corner-br" aria-hidden="true">❀</span>
+              <p class="letter-date"> El día que leas esto </p>
+              <h3 class="letter-salutation">Para ti,</h3>
+              <div class="letter-body">
+                <p>
+                  <em>Una historia que todavía no termina ♡
+
+A veces siento que el tiempo contigo nunca es suficiente. Y el amor que te tengo tampoco parece serlo. ¿Por qué? Porque todavía siento que no he llegado ni a una pequeña parte de todo lo que quiero vivir contigo. Porque aún tengo tantas formas de quererte que no he descubierto, tantos detalles que quisiera regalarte y tantas maneras de demostrarte que eres alguien extraordinaria para mí.
+
+
+Tal vez, en el fondo, solo quiero que me quieras con un pequeño fragmento de la misma estupidez humana que nos hizo llegar hasta aquí. Esa que nos hizo coincidir, conocernos, pasar de ser dos personas jugando a encontrarnos en medio de un mundo tan enorme. Esa que, sin pedir permiso, convirtió una casualidad en algo que hoy significa tanto.
+
+
+Quiero una historia contigo. Una de esas que no necesitan tener un número definido de páginas, porque todavía queda demasiado por escribir. Quiero capítulos llenos de risas absurdas, conversaciones sin sentido, pequeñas aventuras, días tranquilos y recuerdos que algún día nos hagan pensar: «¿Recuerdas cuando...?».
+
+
+Hay tantas cosas que quiero conocer de ti. Tantas versiones tuyas que todavía me quedan por descubrir. No quiero apresurar la historia, quiero disfrutar cada página mientras la escribimos.
+
+
+En tus ojos encuentro una sinceridad que me encanta, especialmente cuando hablas de aquello que te apasiona. En tus risas, incluso en esas tan tontas que probablemente no deberían dar tanta gracia, encuentro una de mis cosas favoritas. Y en ese corazón tuyo que parece querer expresar un universo entero, aunque a veces no encuentre las palabras, encuentro algo que quisiera cuidar con muchísimo cariño.
+
+
+No puedo prometerte la luna ni las estrellas. No soy astronauta, ni astrónomo, y sería bastante sospechoso que apareciera con una galaxia bajo el brazo. Pero sí puedo buscar una estrella y darle tu nombre. Puedo intentar dibujarte cientos de ellas, aunque me salgan torcidas, imperfectas y con apariencia de haber sido hechas por alguien que jamás aprobó arte. Pero serían tuyas. Y brillarán porque las hice pensando en ti.
+
+
+Tampoco puedo prometerte que seré la persona más perfecta del mundo. Tendré mis errores, mis días difíciles y mis momentos en los que no encuentre la manera correcta de decir lo que siento. Pero puedo prometerte algo mucho más honesto: voy a esforzarme por ti, por nosotros y por lo bonito que estamos construyendo. No quiero ser alguien que simplemente diga que te ama; quiero que también puedas encontrarlo en mis acciones.
+
+
+Porque tú no solamente vales la pena. Eres de esas personas que hacen que valga la pena detenerse un momento y apreciar lo que la vida pone frente a nosotros. Eres un pedacito de cielo que, por alguna extraña casualidad, terminó caminando por la tierra. Y tienes los ojos más dulces que he conocido; tanto, que podría quedarme contemplándolos más de diez segundos y probablemente terminaría con una sobredosis de ternura.
+
+
+Te amo, te quiero, te adoro... aunque esas palabras ya parezcan demasiado pequeñas para todo lo que intento expresar.
+
+Así que voy a inventar algunas más:
+
+Te elijo incluso en los capítulos que todavía no conozco.
+
+Te llevo conmigo, incluso cuando no estamos hablando.
+
+Me haces encontrar belleza en los pequeños absurdos de la vida.
+
+Eres mi casualidad favorita y mi coincidencia más bonita.
+
+Tengo debilidad por tu existencia, por tus rarezas y por cada pequeño detalle que te hace ser tú.
+
+Y si algún día las palabras se me quedan cortas, espero que mis acciones sepan continuar la frase.
+
+No sé cuántas páginas nos esperan, ni qué tan larga terminará siendo esta historia. Pero sé que todavía tengo muchísimo que escribir, muchísimo que aprender de ti y muchísimo amor que quisiera entregarte.
+
+Y si pudiera elegir nuevamente entre todas las historias posibles, volvería a buscar la manera de coincidir contigo.</em>
+                </p>
+                <p>
+                  Con cariño, con admiración y con un universo de cosas que todavía no sé cómo explicar...
+                </p>
+              </div>
+              <p class="letter-signoff">
+                Con cariño,<br />
+                <span>Anónimo para otros, amor para tí.♡ </span>
+              </p>
+              <button id="close-letter-btn" type="button" class="btn-ghost letter-close-btn">
+                close
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="stage-footer">
+        <button id="prev-section-btn" type="button" class="btn-ghost" disabled>
+          Anterior
+        </button>
+        <button id="next-section-btn" type="button" class="btn-primary btn-compact">
+          Siguiente
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/messages.js" defer></script>
+  <script src="js/games.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
